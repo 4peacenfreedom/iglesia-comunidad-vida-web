@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   CSS Variables globales — Iglesia Comunidad Vida
+   ============================================================ */
+:root {
+  --color-verde:  #1a5c2e;
+  --color-dorado: #c9922a;
+  --color-crema:  #faf3e0;
+  --navbar-height: 4rem; /* 64px en mobile */
+  --navbar-height-lg: 5rem; /* 80px en desktop */
+}
+
+/* ============================================================
+   Base / Reset adicional
+   ============================================================ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--navbar-height);
+  }
+
+  body {
+    @apply font-body text-gray-800 bg-white antialiased;
+  }
+
+  h1, h2, h3 {
+    @apply font-display;
+  }
+
+  /* Focus visible para accesibilidad WCAG 2.1 AA */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-dorado-500;
+  }
+
+  /* Imágenes responsivas por defecto */
+  img {
+    @apply max-w-full h-auto;
+  }
+}
+
+/* ============================================================
+   Componentes reutilizables con @layer components
+   ============================================================ */
+@layer components {
+  /* Contenedor estándar con padding responsivo */
+  .container-icv {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Sección estándar con espaciado vertical */
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+
+  /* Texto de categoría / badge */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase;
+  }
+
+  /* Animaciones de entrada — se activan con la clase .animate */
+  .animate-on-scroll {
+    @apply opacity-0;
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    transform: translateY(24px);
+  }
+
+  .animate-on-scroll.visible {
+    @apply opacity-100;
+    transform: translateY(0);
+  }
+
+  /* Overlay para imágenes hero */
+  .hero-overlay {
+    @apply absolute inset-0 bg-verde-600/80;
+  }
+}
+
+/* ============================================================
+   Utilidades adicionales
+   ============================================================ */
+@layer utilities {
+  /* Texto con gradiente dorado */
+  .text-gradient-dorado {
+    background: linear-gradient(135deg, #c9922a, #e5aa3b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Borde brillante dorado */
+  .border-shine {
+    border-image: linear-gradient(135deg, #c9922a, #e5aa3b) 1;
+  }
+
+  /* Scrollbar estilizado (navegadores WebKit) */
+  .scrollbar-thin::-webkit-scrollbar {
+    height: 4px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    @apply bg-gray-100;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-dorado-400 rounded-full;
+  }
+}
+
+/* ============================================================
+   Animación del chevron de scroll en el Hero
+   ============================================================ */
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(8px); }
+}
+
+.scroll-indicator {
+  animation: scrollBounce 1.8s ease-in-out infinite;
+}
+
+/* ============================================================
+   Transición del Navbar al hacer scroll
+   ============================================================ */
+.navbar-scrolled {
+  @apply shadow-lg;
+  backdrop-filter: blur(8px);
+}
